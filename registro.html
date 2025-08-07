@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es_ES">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Registro</title>
+</head>
+
+<body>
+    <main class="contenedor">
+        <form id="loginForm">
+            <h1>Registro</h1>
+            <div>
+                <label>Email usuario</label>
+                <input type="text" id="email">
+            </div>
+            <div>
+                <label>Password</label>
+                <input type="password" id="pass">
+            </div>
+            <button type="submit" id="btnEnviar">Registrarse</button>
+            <p>Ya tienes una cuenta? <a href="login.html">Ingresa aqui</a></p>
+
+        </form>
+        <p id="mensaje"></p>
+    </main>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCK5t_S4PdhczH5iBZ8wYReNOIOLI1tWVw",
+            authDomain: "p1projectsis3.firebaseapp.com",
+            projectId: "p1projectsis3",
+            storageBucket: "p1projectsis3.firebasestorage.app",
+            messagingSenderId: "22799496782",
+            appId: "1:22799496782:web:4d0b25d8ba1d483ee7751f"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const loginForm = document.getElementById('loginForm');
+        const mensaje = document.getElementById('mensaje');
+
+        const btnEnviar = document.getElementById('btnEnviar');
+
+        btnEnviar.addEventListener('click', (event) => {
+
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+
+
+            createUserWithEmailAndPassword(auth, email, pass)
+                .then((userCredential) => {
+                    // Signed up 
+                    const user = userCredential.user;
+                    alert("Cuenta creada");
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    alert("Error al crear cuenta: " + errorMessage);
+                });
+        })
+    </script>
+</body>
+
+</html>

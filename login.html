@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es_ES">
+
+<head>
+    <link rel="stylesheet" href="./styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+
+<body>
+    <main class="contenedor">
+        <form id="loginForm">
+            <h1>Login</h1>
+            <div>
+                <label>Email usuario</label>
+                <input type="text" id="email">
+            </div>
+            <div>
+                <label>Password</label>
+                <input type="password" id="pass">
+            </div>
+            <button type="submit" id="btnEnviar">Ingresar</button>
+            <p>No tienes una cuenta? <a href="registro.html">Create una</a></p>
+
+        </form>
+        <p id="mensaje"></p>
+    </main>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCK5t_S4PdhczH5iBZ8wYReNOIOLI1tWVw",
+            authDomain: "p1projectsis3.firebaseapp.com",
+            projectId: "p1projectsis3",
+            storageBucket: "p1projectsis3.firebasestorage.app",
+            messagingSenderId: "22799496782",
+            appId: "1:22799496782:web:4d0b25d8ba1d483ee7751f"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const loginForm = document.getElementById('loginForm');
+        const mensaje = document.getElementById('mensaje');
+
+        const btnEnviar = document.getElementById('btnEnviar');
+
+        btnEnviar.addEventListener('click', (event) => {
+
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+
+
+            signInWithEmailAndPassword(auth, email, pass)
+                .then((userCredential) => {
+                    // Signed up 
+                    const user = userCredential.user;
+                    mensaje.textContent = "Login exitoso. Redirigiendo";
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 2000);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    mensaje.textContent = `Error al iniciar sesión: ${errorMessage}`;
+                    // ..
+                });
+
+        })
+
+
+        /* loginForm.addEventListener('submit', async (e) => {
+             e.preventDefault();
+             const username = document.getElementById('userName').value.trim();
+             const password = document.getElementById('pass').value;
+             const btnEnviar = document.getElementById('btnEnviar');
+ 
+             try {
+                 // 1. Buscar el email en Firestore por nombre de usuario
+                 const usuariosRef = collection(db, "usuarios");
+                 const q = query(usuariosRef, where("username", "==", username));
+                 const querySnapshot = await getDocs(q);
+ 
+                 if (querySnapshot.empty) {
+                     mensaje.textContent = "Usuario no encontrado.";
+                     return;
+                 }
+ 
+                 const userData = querySnapshot.docs[0].data();
+                 const email = userData.email;
+ 
+                 // 2. Iniciar sesión con correo y contraseña
+                 await signInWithEmailAndPassword(auth, email, password);
+ 
+                 mensaje.textContent = "✅ Login exitoso. Redirigiendo...";
+                 setTimeout(() => {
+                     window.location.href = "index.html";
+                 }, 2500);
+             } catch (error) {
+                 mensaje.textContent = `❌ Error`;
+             }
+         });*/
+    </script>
+</body>
+
+</html>
